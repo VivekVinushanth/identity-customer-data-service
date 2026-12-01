@@ -557,3 +557,27 @@ func TestProfileHandlersRefuseAnOrganizationWithoutCDS(t *testing.T) {
 		})
 	}
 }
+
+// TestReadsLeaveOutTheValuesOfADeletedTrait covers a trait deleted from the schema, whose values stay on the
+// profiles until each is written again. An application that reads whole profiles,
+// such as the Console, must not get them either.
+func TestReadsLeaveOutTheValuesOfADeletedTrait(t *testing.T) {
+	env := newProfileHandlerEnv(t)
+	env.markConsoleSystemApp(t)
+	created, err := env.svc.CreateProfile(env.ctx, model.ProfileRequest{
+		Traits: map[string]interface{}{"city": "Colombo", "age": 30}}, env.orgID)
+	require.NoError(t, err)
+	require.NoError(t, schemaStore.DeleteProfileSchemaAttributeByID(env.ctx, env.orgID, "attr-traits.age"))
+
+	found := env.call(t, env.h.GetProfile, http.MethodGet, env.auth.ValidToken, "", "", profileIDOf(created.ProfileID))
+	require.Equal(t, http.StatusOK, found.Code, found.Body.String())
+	assert.Equal(t, map[string]interface{}{"city": "Colombo"}, decodeProfile(t, found).Traits)
+
+	listed := env.call(t, env.h.GetAllProfiles, http.MethodGet, env.auth.ValidToken, "?attributes=traits.*", "",
+		nil)
+	require.Equal(t, http.StatusOK, listed.Code, listed.Body.String())
+	var page model.ProfileListAPIResponse
+	require.NoError(t, json.Unmarshal(listed.Body.Bytes(), &page))
+	require.Len(t, page.Items, 1)
+	assert.Equal(t, map[string]interface{}{"city": "Colombo"}, page.Items[0].Traits)
+}

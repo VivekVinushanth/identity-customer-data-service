@@ -959,6 +959,7 @@ func writeUnderLock(ctx context.Context, profileID string, orgID string, schema 
 		if err != nil {
 			return err
 		}
+		request = withoutStaleValues(request, *target, schema)
 		if err := ValidateProfileAgainstSchema(request, *current, schema, true); err != nil {
 			return err
 		}
@@ -985,6 +986,34 @@ func writeUnderLock(ctx context.Context, profileID string, orgID string, schema 
 		return nil
 	})
 	return stored, written, err
+}
+
+// withoutStaleValues returns the request without the values that the profile it is written to has stored for
+// attributes the schema no longer defines. A write carries the stored values of the profile, so without this,
+// every write of a profile fails once one of its attributes is deleted from the schema. The write then removes
+// them from the identity attributes and traits it stores; application data is merged into what is stored, so
+// those values stay. A new or changed value of such an attribute is kept, and the validation refuses it.
+func withoutStaleValues(request profileModel.ProfileRequest, stored profileModel.Profile,
+	schema model.ProfileSchema) profileModel.ProfileRequest {
+	request.IdentityAttributes = model.WithoutStaleValues(request.IdentityAttributes, stored.IdentityAttributes,
+		constants.IdentityAttributes, schema.IdentityAttributes)
+	request.Traits = model.WithoutStaleValues(request.Traits, stored.Traits, constants.Traits, schema.Traits)
+	if request.ApplicationData == nil {
+		return request
+	}
+	storedAppData := ConvertAppDataToMap(stored.ApplicationData)
+	appData := make(map[string]interface{}, len(request.ApplicationData))
+	for appID, raw := range request.ApplicationData {
+		attrs, ok := raw.(map[string]interface{})
+		if !ok {
+			appData[appID] = raw
+			continue
+		}
+		appData[appID] = model.WithoutStaleValues(attrs, storedAppData[appID], constants.ApplicationData,
+			schema.ApplicationData[appID])
+	}
+	request.ApplicationData = appData
+	return request
 }
 
 // writeTargetID returns the profile that a write of the profile goes to: its master when it has

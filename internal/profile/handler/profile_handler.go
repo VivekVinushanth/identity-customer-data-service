@@ -280,6 +280,14 @@ func (ph *ProfileHandler) GetAllProfiles(w http.ResponseWriter, r *http.Request)
 			utils.HandleError(w, fuzzyErr)
 			return
 		}
+		fuzzyProfiles := make([]*model.ProfileResponse, 0, len(fuzzyResults))
+		for i := range fuzzyResults {
+			fuzzyProfiles = append(fuzzyProfiles, &fuzzyResults[i].Profile)
+		}
+		if err := profileService.WithoutUndefinedAttributes(ctx, org.ID, fuzzyProfiles...); err != nil {
+			utils.HandleError(w, err)
+			return
+		}
 
 		if !isSystemApp {
 			searchedOn := append(append([]string{}, fuzzyFilters...), filters...)
@@ -319,6 +327,15 @@ func (ph *ProfileHandler) GetAllProfiles(w http.ResponseWriter, r *http.Request)
 	}
 
 	if err != nil {
+		utils.HandleError(w, err)
+		return
+	}
+
+	listed := make([]*model.ProfileResponse, 0, len(profiles))
+	for i := range profiles {
+		listed = append(listed, &profiles[i])
+	}
+	if err := profileService.WithoutUndefinedAttributes(ctx, org.ID, listed...); err != nil {
 		utils.HandleError(w, err)
 		return
 	}
@@ -1672,6 +1689,9 @@ func checkApplicationDataWrite(caller callerApp, appData map[string]interface{})
 // caller sent.
 func filterProfileForCaller(ctx context.Context, r *http.Request, orgID string, caller callerApp,
 	profile *model.ProfileResponse) (*model.ProfileResponse, error) {
+	if err := profileService.WithoutUndefinedAttributes(ctx, orgID, profile); err != nil {
+		return nil, err
+	}
 	profile.ApplicationData = profileService.FilterApplicationData(
 		profile.ApplicationData,
 		caller.appIdentifier,

@@ -850,6 +850,8 @@ paths:
         A shared or inherited attribute is read-only and gives a 403. An attribute that is a
         sub-attribute of another attribute cannot be deleted until it is removed from its
         parent, which gives a 400.
+        Once the attribute is deleted, reads of a profile no longer return its values, and later
+        writes and merges leave them out. A write that sends a new value of the attribute gives a 400.
 
         <br><b>Scope required:</b> `profile_schema:delete`
       operationId: deleteProfileSchemaAttribute
