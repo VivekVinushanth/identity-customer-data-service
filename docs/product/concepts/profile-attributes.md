@@ -1,0 +1,90 @@
+# Profile attributes
+
+**Profile attributes** define the data a profile can hold for your
+organization: attribute names, types, mutability, and how values are resolved
+when two profiles are merged.
+
+Together, the profile attributes defined for your organization make up the
+**profile attribute schema**.
+
+## Scopes
+
+Profile attributes are organized into three scopes:
+
+| Scope | Description |
+|---|---|
+| `identity_attributes` | Attributes sourced from the identity system, for example email, phone and name from the Identity Server's claims |
+| `traits` | Behavioral or preference data managed by applications, for example language or segments |
+| `application_data` | Per-application attributes, scoped by the application's ID |
+
+## Attribute fields
+
+| Field | Required | Description |
+|---|---|---|
+| `attribute_name` | yes | Dot-notation path including the scope prefix |
+| `display_name` | no | Human-readable label |
+| `value_type` | yes | One of the supported data types (below) |
+| `merge_strategy` | yes | How to resolve the value when two profiles are merged |
+| `mutability` | yes | Read and write behavior (below) |
+| `multi_valued` | no | If `true`, the attribute holds an array of the declared type |
+| `canonical_values` | no | Enumerated allowed values, for string attributes |
+| `sub_attributes` | no | Child attributes when `value_type` is `complex` |
+| `application_identifier` | yes, for `application_data` | The ID of the application the attribute is scoped to |
+
+## Supported value types
+
+| Type | Description |
+|---|---|
+| `string` | Plain text |
+| `integer` | Whole number |
+| `decimal` | Floating-point number |
+| `boolean` | `true` / `false` |
+| `date` | Calendar date |
+| `date_time` | Date and time |
+| `epoch` | Unix timestamp, in milliseconds |
+| `complex` | Nested object; define its child fields in `sub_attributes` |
+
+## Mutability
+
+Mutability controls whether an attribute's value can change once set.
+
+| Value | Meaning |
+|---|---|
+| `readWrite` | Can be freely read and updated |
+| `readOnly` | System-managed; applications cannot update it (for example `meta.created_at`) |
+| `writeOnly` | Can be written but not read back |
+| `immutable` | Must be set at creation and cannot change (for example `profile_id`) |
+| `writeOnce` | Can be empty at first; once set, cannot be updated (for example `user_id`) |
+
+## Merge strategies
+
+When two profiles are unified, the merge strategy of each attribute decides
+which value wins.
+
+| Strategy | Behavior |
+|---|---|
+| `overwrite` | The incoming profile's value replaces the existing one |
+| `combine` | Both values are combined into an array (requires `multi_valued: true`) |
+
+## Core attributes
+
+These attributes are built into every profile and cannot be modified:
+
+| Attribute | Type | Mutability |
+|---|---|---|
+| `profile_id` | `string` | `immutable` |
+| `user_id` | `string` | `writeOnce` |
+| `meta.created_at` | `date_time` | `readOnly` |
+| `meta.updated_at` | `date_time` | `readOnly` |
+| `meta.location` | `string` | `readOnly` |
+
+## Staying in sync with the Identity Server
+
+`identity_attributes` mirror the Identity Server's claims. When a claim is
+added, updated or deleted, CDD reconciles its attribute set so the two stay
+aligned. CDD also reconciles them periodically, so no manual action is needed.
+
+## Related
+
+- [Manage profile attributes](../manage/manage-profile-attributes.md)
+- [Unification rules](unification-rules.md)

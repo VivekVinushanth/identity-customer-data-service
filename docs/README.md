@@ -39,6 +39,7 @@ Identity Server.
    [customer_data_service]
    enable = true
    server_url = "https://localhost:8900"
+   sync_url = "https://localhost:8901"
    admin_username = "admin"
    admin_password = "<AUTH_SERVER_ADMIN_PASSWORD in secrets.env>"
    ```
@@ -49,6 +50,12 @@ The pack works out of the box with a default Identity Server on the same host.
 Before production, replace the default certificate and move to PostgreSQL,
 MySQL or SQL Server — the [installation guide](guides/on-prem-installation.md)
 covers configuration, certificates, secrets and running CDD as a service.
+
+## Product documentation
+
+The documentation for deploying, securing and using CDD beside an Identity
+Server is in [product/](product/index.md), until it moves to the Identity Server
+documentation. The pages below are for developers of CDD.
 
 ## Concepts
 
