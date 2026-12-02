@@ -53,7 +53,7 @@
   <text class="s" x="736" y="248">Workers: unification, schema sync,</text>
   <text class="s" x="736" y="264">cleanup, background jobs</text>
   <rect x="730" y="282" width="240" height="38" rx="5" fill="#ffffff" stroke="#d3dae2"/>
-  <text class="m" x="740" y="299">sync :8901</text><text class="s" x="740" y="314">Identity Server only · Basic · mTLS</text>
+  <text class="m" x="740" y="299">sync :8901</text><text class="s" x="740" y="314">Identity Server only · Basic · optional mTLS</text>
   <rect x="730" y="330" width="240" height="38" rx="5" fill="#ffffff" stroke="#d3dae2"/>
   <text class="m" x="740" y="347">IdP adapter (wso2is)</text><text class="s" x="740" y="362">Token, introspection, JWKS, SCIM</text>
 

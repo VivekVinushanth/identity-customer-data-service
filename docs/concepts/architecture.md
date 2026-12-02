@@ -93,8 +93,9 @@ the visitor is never linked. See [Profiles](profiles.md).
 
 ![Sign-up and sign-in](../images/architecture/sign-in-linking.png)
 
-Only claims under `http://wso2.org/claims/` reach CDD, and identity claims of
-the account (`http://wso2.org/claims/identity/*`) are not mapped. The
+Only claims under `http://wso2.org/claims/` reach CDD. When CDD reads a user
+from the Identity Server, it leaves out the identity claims of the account
+(`http://wso2.org/claims/identity/*`). The
 attributes the Identity Server owns win over what the anonymous profile held.
 See [IS Sync](../guides/is-sync.md).
 

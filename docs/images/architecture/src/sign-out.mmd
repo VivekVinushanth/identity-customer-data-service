@@ -6,4 +6,4 @@ sequenceDiagram
   IS->>CDD: POST profiles/sync SESSION_TERMINATE or SESSION_EXPIRE, userId, profileCookie
   Note over CDD: Check the cookie belongs to the user's profile or a merged child
   Note over CDD: Set the cookie inactive
-  C->>CDD: Delete inactive cookies in batches after 24 hours
+  C->>CDD: Delete inactive cookies in batches, every cleanup.cookie.interval (24 hours)
