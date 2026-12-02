@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 510" width="1000" height="510" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <style>
+    .t { font-weight: 600; font-size: 15px; }
+    .s { font-size: 12px; fill: #5a6875; }
+    .m { font-family: Menlo, Consolas, monospace; font-size: 11px; fill: #15212c; }
+    .wire { fill: none; stroke: #15212c; stroke-width: 1.4; }
+    .out { stroke: #0d7a70; stroke-dasharray: 5 4; }
+    .bn { fill: #ffffff; font-family: Menlo, Consolas, monospace; font-size: 11px; font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15212c"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d7a70"/></marker>
+  </defs>
+  <rect width="1000" height="510" fill="#ffffff"/>
+
+  <rect x="20" y="20" width="200" height="100" rx="8" fill="#e5edf6" stroke="#36587d" stroke-width="1.5"/>
+  <text class="t" x="36" y="48" fill="#36587d">Customer apps</text>
+  <text class="s" x="36" y="70">Websites, mobile, backends</text>
+  <text class="s" x="36" y="88">Browser holds the cds_profile</text>
+  <text class="s" x="36" y="104">cookie (shared domain)</text>
+
+  <rect x="20" y="300" width="200" height="100" rx="8" fill="#ece9fa" stroke="#5a49b3" stroke-width="1.5"/>
+  <text class="t" x="36" y="328" fill="#5a49b3">Identity Server Console</text>
+  <text class="m" x="36" y="350">admin.cds.v1</text>
+  <text class="s" x="36" y="370">Profiles, schema, rules,</text>
+  <text class="s" x="36" y="386">review tasks, settings</text>
+
+  <rect x="330" y="180" width="280" height="300" rx="8" fill="#fbece3" stroke="#b9501c" stroke-width="1.5"/>
+  <text class="t" x="348" y="208" fill="#b9501c">WSO2 Identity Server</text>
+  <text class="s" x="348" y="228">CDD extension bundles</text>
+  <rect x="346" y="240" width="248" height="40" rx="5" fill="#ffffff" stroke="#d3dae2"/>
+  <text class="m" x="356" y="257">event.handler</text><text class="s" x="356" y="273">User, claim and organization events</text>
+  <rect x="346" y="286" width="248" height="40" rx="5" fill="#ffffff" stroke="#d3dae2"/>
+  <text class="m" x="356" y="303">auth.listener · auth.handler</text><text class="s" x="356" y="319">Sign-in, sign-out, cookie hand-off</text>
+  <rect x="346" y="332" width="248" height="40" rx="5" fill="#ffffff" stroke="#d3dae2"/>
+  <text class="m" x="356" y="349">config.mgt</text><text class="s" x="356" y="365">Enable flag, service credentials</text>
+  <rect x="346" y="378" width="248" height="40" rx="5" fill="#ffffff" stroke="#d3dae2"/>
+  <text class="m" x="356" y="395">client</text><text class="s" x="356" y="411">POST to sync_url, Basic (+ mTLS)</text>
+  <text class="s" x="348" y="450">Config Manager: CDS_CONFIGURATION</text>
+  <text class="s" x="348" y="466">SCIM2 · claims · organizations · OAuth2</text>
+
+  <rect x="720" y="20" width="260" height="380" rx="8" fill="#e2f3f0" stroke="#0d7a70" stroke-width="1.5"/>
+  <text class="t" x="736" y="46" fill="#0d7a70">Customer Data Directory</text>
+  <text class="s" x="736" y="64">Go service · bin/cdd</text>
+  <rect x="730" y="76" width="240" height="70" rx="5" fill="#ffffff" stroke="#d3dae2"/>
+  <text class="m" x="740" y="94">public :8900</text>
+  <text class="s" x="740" y="112">/t/{org}[/o/{id}]/cds/api/v1</text>
+  <text class="s" x="740" y="130">Bearer: JWT, or the Console's token</text>
+  <text class="s" x="736" y="170">profiles · profile-schema</text>
+  <text class="s" x="736" y="188">unification-rules · identity-resolution</text>
+  <text class="s" x="736" y="206">consent · sharing · organizations</text>
+  <text class="s" x="736" y="224">config · service credentials</text>
+  <text class="s" x="736" y="248">Workers: unification, schema sync,</text>
+  <text class="s" x="736" y="264">cleanup, background jobs</text>
+  <rect x="730" y="282" width="240" height="38" rx="5" fill="#ffffff" stroke="#d3dae2"/>
+  <text class="m" x="740" y="299">sync :8901</text><text class="s" x="740" y="314">Identity Server only · Basic · mTLS</text>
+  <rect x="730" y="330" width="240" height="38" rx="5" fill="#ffffff" stroke="#d3dae2"/>
+  <text class="m" x="740" y="347">IdP adapter (wso2is)</text><text class="s" x="740" y="362">Token, introspection, JWKS, SCIM</text>
+
+  <rect x="720" y="430" width="125" height="60" rx="6" fill="#ffffff" stroke="#d3dae2" stroke-width="1.2"/>
+  <text class="t" x="734" y="455" fill="#15212c" style="font-size:13px">Database</text>
+  <text class="s" x="734" y="474">Five SQL engines</text>
+  <rect x="855" y="430" width="125" height="60" rx="6" fill="#ffffff" stroke="#d3dae2" stroke-width="1.2"/>
+  <text class="t" x="869" y="455" fill="#15212c" style="font-size:13px">Queue</text>
+  <text class="s" x="869" y="474">Memory, ActiveMQ</text>
+
+  <path class="wire" d="M220 70 H728" marker-end="url(#ah)"/>
+  <path class="wire" d="M220 330 H285 V128 H728" marker-end="url(#ah)"/>
+  <path class="wire" d="M220 375 H328" marker-end="url(#ah)"/>
+  <path class="wire" d="M610 300 H728" marker-end="url(#ah)"/>
+  <path class="wire out" d="M730 350 H612" marker-end="url(#ao)"/>
+  <path class="wire" d="M782 400 V428" marker-end="url(#ah)"/>
+  <path class="wire" d="M917 400 V428" marker-end="url(#ah)"/>
+
+  <circle cx="470" cy="70" r="11" fill="#15212c"/><text class="bn" x="470" y="74" text-anchor="middle">1</text>
+  <circle cx="500" cy="128" r="11" fill="#15212c"/><text class="bn" x="500" y="132" text-anchor="middle">2</text>
+  <circle cx="275" cy="375" r="11" fill="#15212c"/><text class="bn" x="275" y="379" text-anchor="middle">3</text>
+  <circle cx="665" cy="300" r="11" fill="#15212c"/><text class="bn" x="665" y="304" text-anchor="middle">4</text>
+  <circle cx="665" cy="350" r="11" fill="#0d7a70"/><text class="bn" x="665" y="354" text-anchor="middle">5</text>
+</svg>

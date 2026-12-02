@@ -1,0 +1,16 @@
+flowchart TD
+  A[Profile enqueued] --> B{Reference profile?}
+  B -- no --> Z[Skip]
+  B -- yes --> C{Older profile with the same userId?}
+  C -- yes --> M[Merge transaction]
+  C -- no --> D[Build blocking keys: exact, LSH bands, Double Metaphone, phone suffix]
+  D --> E[Find candidates, map merged children to their masters]
+  E --> F[Drop pairs with two different userIds and rejected pairs]
+  F --> G[Score: the first agreeing rule by priority sets it, UNIQUE_ID or deterministic is decisive]
+  G --> H{Score}
+  H -- auto-merge on and at least the auto-merge threshold --> M
+  H -- at least the review threshold --> R[Review task]
+  H -- below --> N[No match]
+  R -- approve --> M
+  R -- reject --> P[Rejection pair]
+  M --> S[Lock both rows, merge by merge_strategy, move keys to the master, requeue the master]

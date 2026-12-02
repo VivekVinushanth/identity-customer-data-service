@@ -7,7 +7,7 @@ CDD receives lifecycle events from Identity Server (IS) via a webhook-style HTTP
 ## Endpoint
 
 ```
-POST /cds/api/profiles/sync
+POST /t/{org}/cds/api/v1/profiles/sync
 Authorization: Basic <admin credentials>
 ```
 
@@ -120,7 +120,7 @@ linked to the user at the user's next sign-in from that browser.
 Fired when a user is deleted from IS.
 
 1. Looks up the profile by `userId`
-2. Soft-deletes the profile (`delete_profile = true`, `list_profile = false`)
+2. Deletes the profile and its application data, with the profiles merged into it
 
 ---
 

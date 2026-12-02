@@ -1,0 +1,17 @@
+sequenceDiagram
+  autonumber
+  actor Visitor
+  participant App
+  participant CDD
+  participant W as Unification worker
+  Visitor->>App: Visit
+  App->>CDD: POST /t/org/cds/api/v1/profiles (JWT, aud iam-cds)
+  alt the request carries an active cds_profile cookie
+    CDD-->>App: 200 that profile, filtered for the caller
+  else no usable cookie
+    Note over CDD: Create a temporary profile
+    CDD-->>App: 201 + Set-Cookie cds_profile (HttpOnly, Secure, Lax, cookieDomain)
+  end
+  App->>CDD: PATCH /profiles/id traits, own application_data
+  Note over CDD: Deep merge under a row lock, into the master if merged
+  CDD->>W: Enqueue when a rule value or the userId changed

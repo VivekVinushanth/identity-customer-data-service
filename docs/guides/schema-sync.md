@@ -7,7 +7,7 @@ When claim definitions change in Identity Server, CDD must update its local prof
 ## Endpoint
 
 ```
-POST /cds/api/profile-schema/sync
+POST /t/{org}/cds/api/v1/profile-schema/sync
 Authorization: Basic <admin credentials>
 ```
 

@@ -1,0 +1,24 @@
+sequenceDiagram
+  autonumber
+  actor User
+  participant IS as Identity Server (auth.handler, auth.listener, event.handler)
+  participant CDD
+  participant W as Unification worker
+  User->>IS: Sign up or sign in, the browser sends cds_profile
+  Note over IS: Post-authentication handler copies the cookie into the authentication context
+  alt new user (POST_ADD_USER)
+    IS->>CDD: POST profiles/sync userId, claims, profileCookie
+    Note over CDD: Attach userId and claims as identity_attributes to the anonymous profile
+    Note over CDD: Without a cookie, create a permanent profile from the claims
+  else returning user (AUTHENTICATION_SUCCESS)
+    IS->>CDD: POST profiles/sync userId, profileCookie
+    alt the user has a permanent profile
+      Note over CDD: Attach userId to the anonymous profile, drop identity attributes the permanent one has
+      CDD->>W: Enqueue
+      Note over W: user_id match merges the anonymous profile into the permanent one
+    else the user existed before CDD was on
+      CDD->>IS: GET /t/org/scim2/Users/userId
+      Note over CDD: Make the anonymous profile permanent with the user's attributes
+    end
+  end
+  CDD-->>IS: 200 (a failure is logged and sign-in carries on)

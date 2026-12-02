@@ -54,6 +54,7 @@ covers configuration, certificates, secrets and running CDD as a service.
 
 | Document | Description |
 |---|---|
+| [Architecture](concepts/architecture.md) | How CDD is built, and the flows between the Identity Server and CDD |
 | [Profiles](concepts/profiles.md) | What a profile is, temporary vs permanent, lifecycle, cookies, application data |
 | [Profile Schema](concepts/profile-schema.md) | Attribute types, mutability, merge strategies, core schema |
 | [Consent](concepts/consent.md) | Consent categories, attribute scopes, consent-filtered profile fetch |

@@ -1,0 +1,13 @@
+sequenceDiagram
+  autonumber
+  participant IS as Identity Server (organization event handler)
+  participant Console
+  participant CDD
+  IS->>CDD: POST organizations/event-sync ORG_CREATED, ORG_UPDATED or ORG_DELETED, org_id
+  CDD->>IS: GET /t/org/api/server/v1/organizations/id (created or updated)
+  Note over CDD: Upsert or remove the organization in the local tree
+  CDD-->>IS: 204
+  Console->>CDD: POST organizations/sync
+  CDD-->>Console: 202
+  CDD->>IS: List the descendants of the primary organization
+  Console->>CDD: GET organizations/sync-status

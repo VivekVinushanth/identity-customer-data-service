@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  actor Admin
+  participant Console
+  participant IS as Identity Server (config.mgt)
+  participant CDD
+  Admin->>Console: Turn on CDD
+  Console->>IS: PATCH /api/server/v1/configs/cds enabled=true
+  Note over IS: Check "Customer Data Service" is a reserved read-only app
+  Note over IS: Find or create its M2M app, share it to sub-orgs, renew the secret
+  IS->>CDD: POST service-credentials/sync client_id, client_secret
+  CDD->>IS: POST /t/org/oauth2/token (client_credentials)
+  CDD->>IS: GET /t/org/api/server/v1/organizations/self
+  Note over CDD: Seal the secret, store it in org_service_credentials
+  CDD-->>IS: 200
+  IS->>CDD: POST config/sync cds_enabled=true
+  Note over CDD: Store the primary organization
+  CDD->>IS: GET claim dialects and local claims
+  Note over CDD: Build the identity_attributes schema, seed the "Identity Data" consent category
+  CDD-->>IS: 200
+  Note over IS: Store enabled in the Configuration Manager (CDS_CONFIGURATION)
+  IS-->>Console: 200
+  Console->>CDD: PATCH config, adds the Console to system_applications

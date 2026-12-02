@@ -1,0 +1,13 @@
+sequenceDiagram
+  autonumber
+  participant IS as Identity Server (claim event handler)
+  participant CDD
+  participant Q as Schema sync worker
+  participant J as Job runner
+  IS->>CDD: POST profile-schema/sync event, orgHandle
+  CDD->>Q: Enqueue orgId
+  CDD-->>IS: 200
+  Q->>IS: GET claim dialects and local claims
+  Q->>CDD: Upsert identity attributes, delete the ones the Identity Server no longer reports
+  Q->>J: Record an attribute_purge job with each delete
+  J->>CDD: Remove the values in batches across the organization tree, saving progress

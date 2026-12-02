@@ -1,0 +1,14 @@
+sequenceDiagram
+  autonumber
+  participant IS as Identity Server (event.handler)
+  participant CDD
+  IS->>CDD: POST profiles/sync POST_SET_USER_CLAIM_VALUES_WITH_ID, userId, changed claims
+  alt the user has a permanent profile
+    Note over CDD: Map claim URIs to attributes, merge into identity_attributes
+  else none yet
+    CDD->>IS: GET /t/org/scim2/Users/userId
+    Note over CDD: Create the permanent profile, changed claims on top
+    Note over CDD: 404 when the Identity Server cannot return the user
+  end
+  IS->>CDD: POST profiles/sync POST_DELETE_USER_WITH_ID, userId
+  Note over CDD: Delete the profile, its merged children, blocking keys and rejections

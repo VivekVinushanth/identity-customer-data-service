@@ -1,0 +1,15 @@
+sequenceDiagram
+  autonumber
+  participant Caller as App or Console
+  participant CDD
+  participant IS as Identity Server
+  Caller->>CDD: GET /t/org/cds/api/v1/profiles, Bearer token
+  alt JWT
+    Note over CDD: Verify the signature on the cached JWKS, org, exp, nbf, aud iam-cds
+    CDD->>IS: POST /t/org/oauth2/introspect (revocation check)
+  else opaque token
+    CDD->>IS: POST /t/org/oauth2/introspect
+    Note over CDD: Require client_id CONSOLE and the organization of the path
+  end
+  Note over CDD: Require every scope listed for the operation in required_scopes
+  CDD-->>Caller: 200, filtered by consent and application ownership
